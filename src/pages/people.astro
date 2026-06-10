@@ -1,0 +1,45 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../site.config.ts";
+
+// Initials used as a fallback avatar when no photo is provided.
+function initials(name: string) {
+  return name
+    .replace(/,.*$/, "")
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0]?.toUpperCase() ?? "")
+    .join("");
+}
+---
+
+<Base title="People">
+  <section class="page-head">
+    <div class="wrap">
+      <h1>People</h1>
+      <p>The team behind the lab's work.</p>
+    </div>
+  </section>
+
+  <section class="page-body">
+    <div class="wrap">
+      <div class="people-grid">
+        {
+          site.people.map((person) => (
+            <article class="person">
+              {person.photo ? (
+                <img class="avatar" src={person.photo} alt={person.name} />
+              ) : (
+                <div class="avatar avatar-fallback">{initials(person.name)}</div>
+              )}
+              <h2>{person.name}</h2>
+              <p class="role">{person.role}</p>
+              <p class="bio">{person.bio}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Base>

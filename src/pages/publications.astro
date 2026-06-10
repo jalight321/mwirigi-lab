@@ -1,0 +1,41 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../site.config.ts";
+
+// Newest first.
+const pubs = [...site.publications].sort((a, b) => b.year - a.year);
+---
+
+<Base title="Publications">
+  <section class="page-head">
+    <div class="wrap">
+      <h1>Publications</h1>
+      <p>Selected work from the lab.</p>
+    </div>
+  </section>
+
+  <section class="page-body">
+    <div class="wrap">
+      <ol class="pub-list">
+        {
+          pubs.map((pub) => (
+            <li class="pub">
+              <p class="pub-title">
+                {pub.link ? (
+                  <a href={pub.link} target="_blank" rel="noopener">
+                    {pub.title}
+                  </a>
+                ) : (
+                  pub.title
+                )}
+              </p>
+              <p class="pub-meta">
+                {pub.authors} · <em>{pub.venue}</em> · {pub.year}
+              </p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,173 @@
+/* ── Design tokens ─────────────────────────────────────────────────────── */
+:root {
+  --ink: #16242b;
+  --muted: #5b7079;
+  --bg: #ffffff;
+  --bg-alt: #f3f7f8;
+  --accent: #0e7c86;       /* deep teal */
+  --accent-dark: #0a5c63;
+  --line: #dde7e9;
+  --maxw: 920px;
+  --radius: 14px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--accent-dark); text-decoration: underline; }
+
+/* ── Header ────────────────────────────────────────────────────────────── */
+.site-header {
+  border-bottom: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(6px);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 0.9rem;
+}
+.brand { font-weight: 700; font-size: 1.05rem; color: var(--ink); }
+.brand:hover { text-decoration: none; color: var(--accent); }
+.site-header nav a { margin-left: 1.25rem; color: var(--muted); font-weight: 500; }
+
+/* ── Hero ──────────────────────────────────────────────────────────────── */
+.hero {
+  background: linear-gradient(160deg, #0e7c86 0%, #0a5c63 100%);
+  color: #fff;
+  padding-block: clamp(3rem, 9vw, 6rem);
+}
+.hero h1 {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 3.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.hero .tagline {
+  margin: 1rem 0 0;
+  font-size: clamp(1.05rem, 2.5vw, 1.35rem);
+  color: #d7eef0;
+  max-width: 36ch;
+}
+
+/* ── About ─────────────────────────────────────────────────────────────── */
+.about { padding-block: clamp(2.5rem, 6vw, 4rem); }
+.about h2 {
+  font-size: 1.6rem;
+  margin-top: 0;
+  letter-spacing: -0.01em;
+}
+.about p { color: #33474e; max-width: 65ch; font-size: 1.08rem; }
+
+/* ── Highlight cards ───────────────────────────────────────────────────── */
+.highlights { background: var(--bg-alt); padding-block: clamp(2.5rem, 6vw, 4rem); }
+.cards {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+.card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px -16px rgba(14, 124, 134, 0.45);
+}
+.card h3 { margin: 0 0 0.5rem; font-size: 1.15rem; color: var(--accent-dark); }
+.card p { margin: 0; color: var(--muted); }
+
+/* ── Inner page header ─────────────────────────────────────────────────── */
+.page-head {
+  background: var(--bg-alt);
+  border-bottom: 1px solid var(--line);
+  padding-block: clamp(2.25rem, 6vw, 3.5rem);
+}
+.page-head h1 {
+  margin: 0;
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  letter-spacing: -0.02em;
+}
+.page-head p { margin: 0.6rem 0 0; color: var(--muted); max-width: 60ch; font-size: 1.08rem; }
+.page-body { padding-block: clamp(2rem, 5vw, 3.5rem); }
+
+/* ── Research ──────────────────────────────────────────────────────────── */
+.research-area { padding-block: 1.25rem; border-bottom: 1px solid var(--line); }
+.research-area:last-child { border-bottom: 0; }
+.research-area h2 { margin: 0 0 0.4rem; font-size: 1.3rem; color: var(--accent-dark); }
+.research-area p { margin: 0; color: #33474e; max-width: 65ch; }
+
+/* ── People ────────────────────────────────────────────────────────────── */
+.people-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+.person {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.75rem 1.5rem;
+  text-align: center;
+}
+.avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 0 auto 1rem;
+  display: block;
+}
+.avatar-fallback {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(160deg, #0e7c86, #0a5c63);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.6rem;
+  letter-spacing: 0.02em;
+}
+.person h2 { margin: 0; font-size: 1.15rem; }
+.person .role { margin: 0.2rem 0 0.6rem; color: var(--accent); font-weight: 600; font-size: 0.95rem; }
+.person .bio { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+/* ── Publications ──────────────────────────────────────────────────────── */
+.pub-list { list-style: none; margin: 0; padding: 0; }
+.pub { padding-block: 1rem; border-bottom: 1px solid var(--line); }
+.pub:last-child { border-bottom: 0; }
+.pub-title { margin: 0 0 0.25rem; font-weight: 600; font-size: 1.05rem; }
+.pub-meta { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+/* ── Footer ────────────────────────────────────────────────────────────── */
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding-block: 2rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.site-footer p { margin: 0.25rem 0; }

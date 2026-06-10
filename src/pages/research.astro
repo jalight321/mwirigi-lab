@@ -1,0 +1,26 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../site.config.ts";
+---
+
+<Base title="Research">
+  <section class="page-head">
+    <div class="wrap">
+      <h1>Research</h1>
+      <p>{site.research.intro}</p>
+    </div>
+  </section>
+
+  <section class="page-body">
+    <div class="wrap">
+      {
+        site.research.areas.map((area) => (
+          <article class="research-area">
+            <h2>{area.title}</h2>
+            <p>{area.body}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,35 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../site.config.ts";
+---
+
+<Base>
+  <section class="hero">
+    <div class="wrap">
+      <h1>{site.labName}</h1>
+      <p class="tagline">{site.tagline}</p>
+    </div>
+  </section>
+
+  <section class="about">
+    <div class="wrap">
+      <h2>About the lab</h2>
+      {site.about.map((para) => <p>{para}</p>)}
+    </div>
+  </section>
+
+  <section class="highlights">
+    <div class="wrap">
+      <div class="cards">
+        {
+          site.highlights.map((h) => (
+            <article class="card">
+              <h3>{h.title}</h3>
+              <p>{h.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Base>
